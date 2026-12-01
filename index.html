@@ -77,7 +77,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 // الصقي هنا إعدادات مشروعك من Firebase (Project settings > Your apps > Web)
-const firebaseConfig={apiKey:"PASTE_HERE",authDomain:"PASTE_HERE",projectId:"PASTE_HERE",appId:"PASTE_HERE"};
+const firebaseConfig={apiKey:"AIzaSyDHPaDufeZlHxkjpBfmhBgM6Gw5wGYpHNM",authDomain:"artists-81e1f.firebaseapp.com",projectId:"artists-81e1f",appId:"1:506435672661:web:d77fc611379f6120a892dc"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app);
 const db={collection:n=>({doc:id=>({set:d=>setDoc(doc(fdb,n,id),d),update:d=>updateDoc(doc(fdb,n,id),d),delete:()=>deleteDoc(doc(fdb,n,id))}),
  onSnapshot:(ok,err)=>onSnapshot(collection(fdb,n),sn=>ok({docs:sn.docs.map(x=>({id:x.id,data:()=>x.data()}))}),err)})};
