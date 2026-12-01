@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوق الرسامين | اشتري واطلبي رسومات من رسامات موهوبات</title>
+<meta name="description" content="سوق الرسامين: منصة عربية لعرض الرسومات الرقمية والمانهوا والبورتريه وطلب كوميشن مباشرة من الرسامات بدفع آمن عبر PayPal أو التحويل البنكي.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="سوق الرسامين"><meta property="og:description" content="اطلبي رسمتك من رسامات موهوبات أو اعرضي أعمالك للبيع.">
+<style>
+:root{--bg:#fff7f9;--card:#fff;--ink:#3b2630;--mute:#8a6f7a;--pink:#e8799a;--line:#f3d9e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1519;--card:#2a1f25;--ink:#f6e8ee;--mute:#b79aa6;--pink:#f08cac;--line:#41303a}}
+:root[data-theme="dark"]{--bg:#1d1519;--card:#2a1f25;--ink:#f6e8ee;--mute:#b79aa6;--pink:#f08cac;--line:#41303a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+header{text-align:center;padding:28px 16px 12px}
+h1{margin:0;font-size:1.7rem}
+header p{margin:4px 0 0;color:var(--mute)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 16px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:24px;padding:9px 20px;cursor:pointer}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 14px;cursor:pointer}
+.chip.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px 16px 40px;max-width:1000px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card div{padding:8px 10px}
+.card b{display:block}
+.card small{color:var(--mute)}
+.price{color:var(--pink);font-weight:700}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;max-width:92vw;width:420px;padding:16px}
+dialog::backdrop{background:#0006}
+dialog img{width:100%;border-radius:12px}
+label{display:block;margin:8px 0 2px;font-size:.9rem;color:var(--mute)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.row{display:flex;gap:8px;margin-top:12px}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+</style>
+</head>
+<body>
+<header><button class="chip" id="loginBtn" style="float:left">دخول بجوجل</button><h1>🎨 سوق الرسامين</h1><p>اعرضي رسوماتك وخلي الناس يتواصلون معاك للشراء</p></header>
+<div class="bar"><button class="chip on" id="tabE">استكشاف</button><button class="chip" id="tabO">طلباتي</button></div>
+<div class="bar" id="cats"></div>
+<div class="bar"><button class="btn" id="addBtn">+ أضيفي عمل</button></div>
+<div id="msg" class="empty"></div>
+<div class="grid" id="grid"></div>
+
+<dialog id="viewD"><div id="viewC"></div><div class="row"><button class="chip" id="closeV">إغلاق</button><button class="chip" id="delBtn" hidden>حذف</button></div></dialog>
+
+<dialog id="ordD"><form method="dialog" id="of"><h3 style="margin:0">طلب شراء</h3><p id="ordT" style="color:var(--mute);margin:4px 0"></p>
+<label>اسمك</label><input id="bname" maxlength="40" required><label>تفاصيل طلبك (لا تكتبين معلومات خاصة)</label><textarea id="bnote" rows="3" maxlength="300" required></textarea>
+<div class="row"><button class="btn" type="submit">إرسال الطلب</button><button class="chip" type="button" id="oc">إلغاء</button></div><p id="oerr" style="color:var(--pink)"></p></form></dialog>
+<div id="orders" hidden style="max-width:640px;margin:auto;padding:12px 16px 40px"></div>
+<dialog id="addD">
+<form method="dialog" id="f">
+<h3 style="margin:0">عمل جديد</h3>
+<label>الصورة</label><input type="file" id="img" accept="image/*" required>
+<label>اسم العمل</label><input id="title" maxlength="60" required>
+<label>اسم الرسامة</label><input id="artist" maxlength="40" required>
+<label>النوع</label><select id="kind"><option value="work">عمل جاهز للبيع</option><option value="comm">أقبل طلبات خاصة (كوميشن)</option></select>
+<label>السعر (اختياري)</label><input id="price" maxlength="20" placeholder="مثال: 50 ريال">
+<label>رابط باي بال (اختياري) paypal.me/اسمك</label><input id="paypal" maxlength="80" placeholder="https://paypal.me/yourname" dir="ltr">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bank" style="width:auto"> أقبل التحويل البنكي (أعطي التفاصيل بالخاص بعد القبول)</label>
+<label>القسم</label><select id="cat"><option>رسم رقمي</option><option>مانهوا / أنمي</option><option>بورتريه</option><option>ستيكرات</option><option>أخرى</option></select>
+<label>طريقة التواصل (انستغرام / واتساب)</label><input id="contact" maxlength="60" required>
+<label>وصف</label><textarea id="desc" rows="2" maxlength="200"></textarea>
+<div class="row"><button class="btn" id="saveBtn" type="submit">نشر</button><button class="chip" type="button" id="cancelBtn">إلغاء</button></div>
+<p id="err" style="color:var(--pink);margin:6px 0 0"></p>
+</form>
+</dialog>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// الصقي هنا إعدادات مشروعك من Firebase (Project settings > Your apps > Web)
+const firebaseConfig={apiKey:"PASTE_HERE",authDomain:"PASTE_HERE",projectId:"PASTE_HERE",appId:"PASTE_HERE"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app);
+const db={collection:n=>({doc:id=>({set:d=>setDoc(doc(fdb,n,id),d),update:d=>updateDoc(doc(fdb,n,id),d),delete:()=>deleteDoc(doc(fdb,n,id))}),
+ onSnapshot:(ok,err)=>onSnapshot(collection(fdb,n),sn=>ok({docs:sn.docs.map(x=>({id:x.id,data:()=>x.data()}))}),err)})};
+function login(){signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>alert("ما تم تسجيل الدخول"))}
+
+const CATS=["الكل","رسم رقمي","مانهوا / أنمي","بورتريه","ستيكرات","أخرى"];
+let me=null,items=[],cat="الكل";
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function renderCats(){const b=$("cats");b.textContent="";CATS.forEach(c=>{const x=el("button","chip"+(c===cat?" on":""),c);x.onclick=()=>{cat=c;renderCats();render()};b.append(x)})}
+function render(){
+  const g=$("grid");g.textContent="";
+  const list=items.filter(i=>cat==="الكل"||i.cat===cat);
+  $("msg").textContent=!db?"جاري التحميل… (إذا طولت، افتحي الصفحة من حسابك)":list.length?"":"ما فيه أعمال للحين، كوني أول وحدة تضيف 🌸";
+  list.forEach(i=>{
+    const c=el("div","card"),im=document.createElement("img");im.src=i.img;im.alt=i.title;
+    const d=el("div");d.append(el("b","",i.title),el("small","",i.artist));
+    if(i.price)d.append(el("div","price",i.price));
+    if(i.kind==="comm")d.append(el("small","","✨ كوميشن"));
+    c.append(im,d);c.onclick=()=>show(i);g.append(c)});
+}
+let cur=null,ordFor=null,orders=[],tab="E";
+function show(i){
+  cur=i;const v=$("viewC");v.textContent="";
+  const im=document.createElement("img");im.src=i.img;im.alt=i.title;
+  v.append(im,el("h3","",i.title),el("div","",i.artist+" · "+i.cat));
+  if(i.price)v.append(el("div","price",i.price));
+  if(i.desc)v.append(el("p","",i.desc));
+  const pm=[];if(i.paypal)pm.push("PayPal");if(i.bank)pm.push("تحويل بنكي");
+  v.append(el("p","","طرق الدفع: "+(pm.join(" · ")||"يتفق عليها مع الرسامة")));
+  const ob=el("button","btn",i.kind==="comm"?"اطلبي كوميشن":"اطلبي هذا العمل");ob.onclick=()=>{if(!me){alert("سجلي دخول أول");return}if(i.owner===me){alert("هذا عملك 😄");return}$("viewD").close();ordFor=i;$("ordT").textContent=i.title+" — "+i.artist;$("oerr").textContent="";$("ordD").showModal()};v.append(ob);
+  $("delBtn").hidden=!(me&&i.owner===me);
+  $("viewD").showModal();
+}
+$("closeV").onclick=()=>$("viewD").close();
+$("delBtn").onclick=async()=>{if(cur&&confirm("تحذفين العمل؟")){try{await db.collection("artworks").doc(cur.id).delete()}catch(e){}$("viewD").close()}};
+$("addBtn").onclick=()=>{if(!me){login();return}$("err").textContent="";$("addD").showModal()};
+$("cancelBtn").onclick=()=>$("addD").close();
+
+function okPP(u){return /^https:\/\/(www\.)?paypal\.(me|com)\//i.test(u)?u:""}
+function shrink(file){return new Promise((res,rej)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const s=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72))};
+  im.onerror=rej;im.src=u})}
+
+$("f").onsubmit=async e=>{
+  e.preventDefault();$("saveBtn").disabled=true;
+  try{
+    const img=await shrink($("img").files[0]),id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    await db.collection("artworks").doc(id).set({img,title:$("title").value.trim(),artist:$("artist").value.trim(),kind:$("kind").value,paypal:okPP($("paypal").value.trim()),bank:$("bank").checked,price:$("price").value.trim(),cat:$("cat").value,contact:$("contact").value.trim(),desc:$("desc").value.trim(),owner:me||"",ts:Date.now()});
+    $("f").reset();$("addD").close();
+  }catch(x){$("err").textContent="ما انحفظ العمل، جربي مرة ثانية"}
+  $("saveBtn").disabled=false;
+};
+
+
+$("oc").onclick=()=>$("ordD").close();
+$("of").onsubmit=async e=>{e.preventDefault();try{const id="o"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ await db.collection("orders").doc(id).set({lid:ordFor.id,title:ordFor.title,artist:ordFor.artist,owner:ordFor.owner,paypal:ordFor.paypal||"",bank:!!ordFor.bank,contact:ordFor.contact,buyer:me,bname:$("bname").value.trim(),note:$("bnote").value.trim(),status:"new",ts:Date.now()});
+ $("of").reset();$("ordD").close();setTab("O")}catch(x){$("oerr").textContent="ما انرسل الطلب، جربي مرة ثانية"}};
+const ST={new:"بانتظار قبول الرسامة",accepted:"مقبول — بانتظار الدفع",claimed:"المشترية قالت إنها دفعت",paid:"تم تأكيد الدفع — جاري العمل",delivered:"تم التسليم ✅",cancelled:"ملغي"};
+async function setSt(o,s){try{await db.collection("orders").doc(o.id).update({status:s})}catch(e){alert("ما تحدث الطلب")}}
+function renderOrders(){
+ const box=$("orders");box.textContent="";
+ const mine=orders.filter(o=>me&&(o.owner===me||o.buyer===me));
+ if(!me){box.append(el("div","empty","سجلي دخول عشان تشوفين طلباتك"));return}
+ if(!mine.length){box.append(el("div","empty","ما عندك طلبات للحين"));return}
+ mine.forEach(o=>{
+  const c=el("div","card");c.style.cssText="cursor:default;margin-bottom:10px";const d=el("div");
+  const isA=o.owner===me;
+  d.append(el("b","",o.title),el("small","",(isA?"من: "+o.bname:"الرسامة: "+o.artist)),el("p","",o.note),el("div","price",ST[o.status]||o.status));
+  const r=el("div","row");
+  const B=(t,fn,cls)=>{const b=el("button",cls||"chip",t);b.onclick=fn;r.append(b)};
+  if(isA){
+   if(o.status==="new")B("قبول",()=>setSt(o,"accepted"),"btn");
+   if(o.status==="claimed"||o.status==="accepted")B("تأكيد استلام الدفع",()=>setSt(o,"paid"),"btn");
+   if(o.status==="paid")B("تم التسليم",()=>setSt(o,"delivered"),"btn");
+   d.append(el("small","","تواصل المشترية معاك بالخاص لتسليم العمل"));
+  }else if(o.status==="accepted"||o.status==="claimed"){
+   if(o.paypal){const a=el("a","btn","ادفعي عبر PayPal");a.href=o.paypal;a.target="_blank";a.rel="noopener noreferrer";a.style.textDecoration="none";r.append(a)}
+   if(o.bank)d.append(el("p","","للتحويل البنكي تواصلي مع الرسامة: "+o.contact));
+   if(o.status==="accepted")B("دفعت",()=>setSt(o,"claimed"));
+  }
+  if(o.status==="new"||o.status==="accepted")B("إلغاء",()=>{if(confirm("تلغين الطلب؟"))setSt(o,"cancelled")});
+  d.append(r);c.append(d);box.append(c)});
+}
+function setTab(t){tab=t;$("tabE").className="chip"+(t==="E"?" on":"");$("tabO").className="chip"+(t==="O"?" on":"");
+ $("grid").hidden=$("cats").hidden=t!=="E";$("msg").hidden=t!=="E";$("orders").hidden=t!=="O";if(t==="O")renderOrders()}
+$("tabE").onclick=()=>setTab("E");$("tabO").onclick=()=>setTab("O");
+renderCats();render();
+let om={},ob={},unsubs=[];
+const mergeO=()=>{const m={...om,...ob};orders=Object.values(m).sort((a,b)=>(b.ts||0)-(a.ts||0));if(tab==="O")renderOrders()};
+const subO=(f,store)=>onSnapshot(query(collection(fdb,"orders"),where(f,"==",me)),sn=>{const r={};sn.docs.forEach(x=>r[x.id]={id:x.id,...x.data()});if(store==="om")om=r;else ob=r;mergeO()},()=>{});
+$("loginBtn").onclick=()=>me?signOut(auth):login();
+onAuthStateChanged(auth,u=>{
+ unsubs.forEach(f=>f());unsubs=[];om={};ob={};me=u?u.uid:null;
+ $("loginBtn").textContent=u?"خروج":"دخول بجوجل";
+ if(u){unsubs=[subO("owner","om"),subO("buyer","ob")]}
+ mergeO();
+});
+const t=setTimeout(render,10000);
+db.collection("artworks").onSnapshot(sn=>{clearTimeout(t);
+ items=sn.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));render()},()=>render());
+
+</script>
+</body>
+</html>
